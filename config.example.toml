@@ -1,0 +1,56 @@
+# Copy this file to config.local.toml (git-ignored) and customize for your machine.
+# Never commit cookies, proxies, or private paths.
+
+[network]
+# Optional HTTP/HTTPS/SOCKS proxy, e.g. "http://127.0.0.1:7890"
+proxy = ""
+# Optional HuggingFace mirror endpoint, e.g. "https://hf-mirror.com"
+hf_endpoint = ""
+socket_timeout = 20
+retries = 3
+
+[cookies]
+# Mode: "none" | "cookies_file" | "cookies_from_browser"
+mode = "none"
+# Used when mode = "cookies_file" (keep outside output directories)
+cookies_file = ""
+# Used when mode = "cookies_from_browser", e.g. "chrome" | "edge" | "firefox"
+# Note on Windows: Chrome/Edge lock and DPAPI-encrypt cookies while running;
+# export cookies to a private file or close the browser if extraction fails.
+browser = "chrome"
+
+[asr]
+model = "small"
+# "auto" (CUDA float16 with silent CPU int8 fallback) | "cuda" | "cpu"
+device = "auto"
+# Empty string = auto-detect language; or e.g. "zh", "en"
+language = ""
+beam_size = 5
+vad_filter = true
+# Optional explicit path to a local faster-whisper model directory
+model_cache_dir = ""
+
+[visual]
+scene_threshold = 15.0
+target_fps = 2.0
+interval_seconds = 15.0
+max_frames = 72
+phash_size = 8
+phash_threshold = 4
+pixel_change_guard_pct = 1.2
+dedupe_window = 3
+max_width = 960
+jpeg_quality = 85
+
+[fetcher]
+max_height = 720
+max_filesize_mb = 500
+sub_langs = ["zh-Hans", "zh", "zh-CN", "zh-Hant", "en"]
+bili_upos_mirrors = [
+  "upos-sz-mirror08c.bilivideo.com",
+  "upos-sz-mirrorcos.bilivideo.com",
+  "upos-sz-mirrorali.bilivideo.com",
+  "upos-sz-mirrorhw.bilivideo.com",
+  "upos-sz-mirroraliov.bilivideo.com",
+  "upos-hz-mirrorakam.akamaized.net",
+]

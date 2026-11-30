@@ -1,0 +1,38 @@
+# Local secrets and environment-specific config
+config.local.toml
+cookies.txt
+*.cookies.txt
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Virtual environments & caches
+.venv/
+venv/
+env/
+.py312-site/
+.tmp/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Runtime outputs & benchmarks
+outputs/
+benchmark_runs/
+probes/

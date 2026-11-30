@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-extractor"
+version = "0.1.0"
+description = "Cross-platform dual-track video extractor (subtitle-first + ASR fallback, scene keyframes + pHash dedupe, timeline alignment) for AI Agents."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "yt-dlp[default]>=2026.1.1",
+  "faster-whisper>=1.1.0",
+  "av>=14.0.0,<17.0.0",
+  "imageio-ffmpeg>=0.5.1",
+  "scenedetect>=0.6.5",
+  "opencv-python-headless>=4.10.0",
+  "ImageHash>=4.3.1",
+  "Pillow>=10.0.0",
+  "numpy>=1.26.0",
+  "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+cuda = [
+  "nvidia-cublas-cu12",
+  "nvidia-cudnn-cu12",
+  "nvidia-cuda-nvrtc-cu12",
+]
+
+[project.scripts]
+vext = "video_extractor.cli:main"
+video-extractor = "video_extractor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv]
+exclude-dependencies = ["opencv-python"]
