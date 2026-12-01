@@ -120,7 +120,17 @@ python -m unittest discover -s tests -p "test_*.py" -v
 python tests/run_benchmark.py
 ```
 
-### 7. 上游开源组件与许可证
+### 7. 可选安装本仓附带的 Agent Skill
+
+本仓库在 `skills/video-extractor/` 附带了开箱即用的 Agent Skill，适合搭配 Claude Code、Codex、Cursor 等支持本地 Skill 的 AI 工具使用：
+
+- `skills/video-extractor/SKILL.md`：串联 `vext doctor` → `vext extract` → 两步看图总结法（先看 `timeline.md` 与 `3×3` 拼贴墙，按需精读单帧）→ 结构化解析 Markdown 归档工作流。
+- `skills/video-extractor/scripts/generate_cover_grid.py`：2×2 高清封面拼图生成器（FFmpeg 原片抽帧 + 多帧并集智能去边 + 右下角时间戳角标）。
+- `skills/video-extractor/references/subtools-and-algorithms.md`：8 个底层子工具职责、参数基线与降级策略参考。
+
+将 `skills/video-extractor/` 复制到所用 Agent 的 skills 目录（例如 `.agents/skills/video-extractor/` 或 `~/.codex/skills/video-extractor/`）即可启用。
+
+### 8. 上游开源组件与许可证
 
 - 本项目源码采用 [MIT License](LICENSE) 开源。
 - 8 个核心底层子工具（`yt-dlp`、`PyAV`、`imageio-ffmpeg`、`faster-whisper`、`PySceneDetect`、`opencv-python-headless`、`ImageHash`、`Pillow`）的详细职责、GitHub 上游仓库链接与各自开源协议请见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
@@ -182,6 +192,16 @@ python -m unittest discover -s tests -p "test_*.py" -v
 python tests/run_benchmark.py
 ```
 
-### 5. License & Third-Party Notices
+### 5. Optional: Bundled Agent Skill
+
+This repository includes an optional Agent Skill under `skills/video-extractor/` for AI coding/research agents:
+
+- `skills/video-extractor/SKILL.md`: End-to-end orchestration workflow (`vext doctor` -> `vext extract` -> two-step contact-sheet inspection -> structured Markdown note generation).
+- `skills/video-extractor/scripts/generate_cover_grid.py`: 2×2 high-res cover grid generator with FFmpeg frame extraction and union border cropping.
+- `skills/video-extractor/references/subtools-and-algorithms.md`: Reference for the 8 underlying tools, parameter baselines, and fallback rules.
+
+Copy `skills/video-extractor/` into your agent's skills directory (for example `.agents/skills/video-extractor/` or `~/.codex/skills/video-extractor/`) to enable it.
+
+### 6. License & Third-Party Notices
 
 Licensed under the [MIT License](LICENSE). Upstream repositories and licenses for `yt-dlp`, `PyAV`, `imageio-ffmpeg`, `faster-whisper`, `PySceneDetect`, `opencv-python-headless`, `ImageHash`, and `Pillow` are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
